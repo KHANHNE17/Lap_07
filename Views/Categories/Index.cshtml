@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Lap_07.Models.Category>
+
+@{
+    ViewData["Title"] = "Quản lý loại sản phẩm";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold">QUẢN LÝ DANH MỤC</h2>
+
+        @* ĐÃ THÊM: Chỉ hiển thị nút Tạo danh mục nếu tài khoản đăng nhập là Admin *@
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-success shadow-sm">
+                Tạo danh mục mới
+            </a>
+        }
+    </div>
+
+    <div class="card shadow-sm border-0 col-md-8 mx-auto">
+        <div class="card-body p-0">
+            <table class="table table-hover table-striped mb-0 align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">Tên danh mục</th>
+                        @* ĐÃ THÊM: Chỉ hiển thị cột Hành động nếu tài khoản đăng nhập là Admin *@
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <th class="text-end pe-4" style="width: 250px;">Hành động</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-secondary ps-4">@item.Name</td>
+
+                            @* ĐÃ THÊM: Chỉ hiển thị nút Sửa/Xóa nếu tài khoản đăng nhập là Admin *@
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <td class="text-end pe-4">
+                                    <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn btn-warning btn-sm shadow-sm me-1">Sửa</a>
+                                    <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn btn-danger btn-sm shadow-sm">Xóa</a>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

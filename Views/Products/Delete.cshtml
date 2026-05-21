@@ -1,0 +1,46 @@
+﻿@model Lap_07.Models.Product
+
+<h1>Delete Product</h1>
+
+<h3>Are you sure?</h3>
+
+<div>
+
+    <hr />
+
+    <dl class="row">
+
+        <dt class="col-sm-2">
+            Product Name
+        </dt>
+
+        <dd class="col-sm-10">
+            @Model.Name
+        </dd>
+
+        <dt class="col-sm-2">
+            Price
+        </dt>
+
+        <dd class="col-sm-10">
+            @Model.Price
+        </dd>
+
+    </dl>
+
+    <form asp-action="Delete">
+
+        <input type="hidden" asp-for="ProductId" />
+
+        <input type="submit"
+               value="Delete"
+               class="btn btn-danger" />
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+
+</div>
